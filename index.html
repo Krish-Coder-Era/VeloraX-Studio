@@ -1,0 +1,1019 @@
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Velora Studio | Digital Couture</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400..900;1,400..900&amp;family=Manrope:wght@200..800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --transition-luxury: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            cursor: none;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.8s var(--transition-luxury);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(222, 183, 255, 0.4);
+            box-shadow: 0 20px 40px -10px rgba(123, 44, 191, 0.3), 0 0 20px rgba(71, 214, 255, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .text-gradient {
+            background: linear-gradient(45deg, #deb7ff, #a5e7ff, #deb7ff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textShine 4s linear infinite;
+        }
+
+        @keyframes textShine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        .headline-shimmer {
+            position: relative;
+            background: linear-gradient(90deg, #e2e2e2 0%, #ffffff 50%, #e2e2e2 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 6s infinite linear;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% center;
+            }
+
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #121414;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333535;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7b2cbf;
+        }
+
+        .timeline-node::before {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #deb7ff;
+            left: -38px;
+            top: 8px;
+            box-shadow: 0 0 15px #7b2cbf;
+        }
+
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.2s var(--transition-luxury), transform 1.2s var(--transition-luxury);
+        }
+
+        .reveal-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .magnetic {
+            display: inline-block;
+            transition: transform 0.3s var(--transition-luxury);
+        }
+
+        #custom-cursor {
+            width: 12px;
+            height: 12px;
+            background-color: #deb7ff;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: width 0.3s var(--transition-luxury), height 0.3s var(--transition-luxury), background-color 0.3s var(--transition-luxury);
+            transform: translate(-50%, -50%);
+            mix-blend-mode: difference;
+        }
+
+        #custom-cursor.expanded {
+            width: 80px;
+            height: 80px;
+            background-color: rgba(222, 183, 255, 0.3);
+            border: 1px solid #deb7ff;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Icon Active State */
+        .icon-btn.active {
+            background: rgba(222, 183, 255, 0.15);
+            border-color: #deb7ff;
+            box-shadow: 0 0 20px rgba(222, 183, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        /* Demo Preview Transition */
+        #demo-preview-container {
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+        }
+
+        /* Animated Grid Background for Contact */
+        .grid-bg {
+            background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            body {
+                cursor: auto;
+            }
+
+            #custom-cursor {
+                display: none;
+            }
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#003543",
+                        "on-primary": "#4a007f",
+                        "surface-container-high": "#282a2b",
+                        "inverse-on-surface": "#2f3131",
+                        "surface": "#121414",
+                        "secondary-fixed": "#b6ebff",
+                        "inverse-primary": "#8234c6",
+                        "on-tertiary": "#303032",
+                        "on-background": "#e2e2e2",
+                        "secondary-container": "#00d2ff",
+                        "primary-fixed-dim": "#deb7ff",
+                        "secondary-fixed-dim": "#47d6ff",
+                        "outline": "#988d9e",
+                        "inverse-surface": "#e2e2e2",
+                        "on-error-container": "#ffdad6",
+                        "error-container": "#93000a",
+                        "on-surface-variant": "#cfc2d5",
+                        "tertiary-fixed-dim": "#c8c6c8",
+                        "error": "#ffb4ab",
+                        "tertiary-container": "#59585a",
+                        "primary-container": "#7b2cbf",
+                        "primary": "#deb7ff",
+                        "on-secondary-fixed": "#001f28",
+                        "outline-variant": "#4c4353",
+                        "tertiary": "#c8c6c8",
+                        "surface-tint": "#deb7ff",
+                        "on-tertiary-fixed-variant": "#474649",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed": "#1b1b1d",
+                        "background": "#121414",
+                        "surface-container": "#1e2020",
+                        "on-primary-container": "#e4c2ff",
+                        "on-surface": "#e2e2e2",
+                        "on-primary-fixed": "#2d0050",
+                        "tertiary-fixed": "#e5e1e4",
+                        "on-secondary-container": "#00566a",
+                        "primary-fixed": "#f1dbff",
+                        "secondary": "#a5e7ff",
+                        "surface-container-low": "#1a1c1c",
+                        "surface-bright": "#37393a",
+                        "surface-container-lowest": "#0c0f0f",
+                        "on-primary-fixed-variant": "#680eac",
+                        "surface-dim": "#121414",
+                        "on-tertiary-container": "#d1ced1",
+                        "on-secondary-fixed-variant": "#004e60",
+                        "surface-container-highest": "#333535",
+                        "surface-variant": "#333535"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "80px",
+                        "margin-mobile": "24px",
+                        "unit": "8px",
+                        "container-max": "1440px",
+                        "gutter": "32px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Manrope"],
+                        "display-lg-mobile": ["Bodoni Moda"],
+                        "headline-md": ["Bodoni Moda"],
+                        "headline-sm": ["Bodoni Moda"],
+                        "display-lg": ["Bodoni Moda"],
+                        "body-md": ["Manrope"],
+                        "label-caps": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display-lg-mobile": ["48px", { "lineHeight": "1.1", "fontWeight": "700" }],
+                        "headline-md": ["40px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.3", "fontWeight": "500" }],
+                        "display-lg": ["72px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+    <div id="custom-cursor"></div>
+    <header class="fixed top-0 w-full z-50 transition-all duration-700 bg-transparent border-b border-white/0"
+        id="main-header">
+        <nav
+            class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-6 max-w-container-max mx-auto">
+            <div class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tighter cursor-pointer">
+                Velora Studio</div>
+            <div class="hidden md:flex gap-10 items-center">
+                <a class="font-body-lg text-body-md uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors duration-300 interactive"
+                    href="#demos">Demos</a>
+                <a class="font-body-lg text-body-md uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors duration-300 interactive"
+                    href="#services">Services</a>
+                <a class="font-body-lg text-body-md uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors duration-300 interactive"
+                    href="#about">About</a>
+                <a class="font-body-lg text-body-md uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors duration-300 interactive"
+                    href="#process">Process</a>
+            </div>
+            <button
+                class="bg-primary-container text-on-primary-container px-6 py-3 rounded-lg font-label-caps uppercase tracking-widest hover:scale-105 active:scale-95 transition-all duration-300 magnetic interactive">
+                Start a Project
+            </button>
+        </nav>
+    </header>
+    <main>
+        <!-- Hero Section -->
+        <section
+            class="relative min-h-[100vh] flex flex-col items-center justify-center text-center px-margin-mobile md:px-margin-desktop overflow-hidden">
+            <div class="absolute inset-0 z-0 bg-background">
+                <!-- Cinematic Background Effect -->
+                <canvas class="absolute inset-0 w-full h-full" id="hero-canvas"></canvas>
+                <div class="absolute inset-0 bg-gradient-to-b from-background/40 via-transparent to-background z-[1]">
+                </div>
+            </div>
+            <div class="relative z-10 max-w-4xl">
+                <h1
+                    class="font-display-lg text-display-lg-mobile md:text-display-lg mb-8 tracking-tighter headline-shimmer reveal-up">
+                    We Build Brands That <span class="text-gradient">Dominate Digital</span>
+                </h1>
+                <p class="font-body-lg text-body-lg text-on-surface-variant mb-12 max-w-2xl mx-auto opacity-80 reveal-up"
+                    style="transition-delay: 0.2s">
+                    A world-class creative powerhouse dedicated to elevating digital couture through atmospheric
+                    strategy and cinematic precision.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-6 justify-center reveal-up" style="transition-delay: 0.4s">
+                    <button
+                        class="bg-gradient-to-r from-primary-container to-secondary-container text-white px-10 py-5 rounded-xl font-label-caps uppercase tracking-widest text-lg shadow-xl hover:shadow-primary-container/20 transition-all duration-500 magnetic interactive">
+                        View Showreel
+                    </button>
+                    <button
+                        class="glass-card px-10 py-5 rounded-xl font-label-caps uppercase tracking-widest text-lg text-on-surface magnetic interactive">
+                        Our Services
+                    </button>
+                </div>
+            </div>
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 opacity-30 z-10">
+                <span class="material-symbols-outlined text-4xl animate-bounce">expand_more</span>
+            </div>
+        </section>
+        <!-- About Section -->
+        <section class="py-32 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="about">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+                <div class="reveal-up">
+                    <h2 class="font-headline-md text-headline-md mb-8">Crafting Digital Couture for the Elite</h2>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed mb-10">
+                        At Velora Studio, we don't just design; we curate experiences. Our approach blends high-fidelity
+                        typography with spectral neon accents, creating a visual narrative that balances professional
+                        agency sharpness with ethereal light.
+                    </p>
+                    <div class="grid grid-cols-3 gap-8">
+                        <div class="reveal-up" style="transition-delay: 0.1s">
+                            <div class="font-headline-md text-primary mb-2">150+</div>
+                            <div class="font-label-caps uppercase tracking-tighter opacity-60">Projects</div>
+                        </div>
+                        <div class="reveal-up" style="transition-delay: 0.2s">
+                            <div class="font-headline-md text-secondary mb-2">50+</div>
+                            <div class="font-label-caps uppercase tracking-tighter opacity-60">Global Brands</div>
+                        </div>
+                        <div class="reveal-up" style="transition-delay: 0.3s">
+                            <div class="font-headline-md text-tertiary mb-2">10M+</div>
+                            <div class="font-label-caps uppercase tracking-tighter opacity-60">Reach</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative group reveal-up" style="transition-delay: 0.2s">
+                    <div
+                        class="absolute -inset-4 bg-primary/10 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+                    </div>
+                    <div class="rounded-2xl overflow-hidden shadow-2xl">
+                        <img alt="Cinematic design studio interior"
+                            class="w-full object-cover aspect-video grayscale hover:grayscale-0 transition-all duration-1000"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuUFBfyx41CNmNWCr7981Q1gryoLNVRcmdpw2MM6Ecyth9-50h5tgtZ0Y8FPJvKiYZvo95jzuuNOtEGnRx-FqkZsMPZLME0vg9ppPTcs2sN-1D9oeq-XZwPvmvLyrVdaaoDkGuz4uuw_a-9SuXdD2YksnoaHYk1-BuJ9QzvkfPHH6NckRIWZn7TgBTbHTgTHemBo-Fk2hWrJGuzBd8AhlbAW5h1jfdo309UkQms5VBNPWyYJ7Eh-4sk_0_UCY3r8aAF8ufyDJ7cj7x" />
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Interactive Demo Showcase Section -->
+        <section class="py-32 bg-surface-container-lowest overflow-hidden" id="demos">
+            <div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+                <div class="text-center mb-16 reveal-up">
+                    <p class="font-label-caps text-primary tracking-[0.2em] mb-4 uppercase">Industry Blueprints</p>
+                    <h2 class="font-headline-md text-headline-md">Interactive Demo Showcase</h2>
+                    <p class="text-on-surface-variant max-w-xl mx-auto mt-6">Select a category to preview our premium
+                        industry concepts.</p>
+                </div>
+                <!-- Icons Grid -->
+                <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-4 md:gap-6 mb-20 reveal-up">
+                    <button
+                        class="icon-btn glass-card p-4 flex flex-col items-center justify-center gap-2 rounded-2xl group interactive"
+                        data-category="restaurant">
+                        <span
+                            class="material-symbols-outlined text-2xl text-primary transition-transform group-hover:scale-110">restaurant</span>
+                        <span
+                            class="text-[10px] font-label-caps uppercase tracking-tighter text-center">Restaurant</span>
+                    </button>
+                    <button
+                        class="icon-btn glass-card p-4 flex flex-col items-center justify-center gap-2 rounded-2xl group interactive"
+                        data-category="cafe">
+                        <span
+                            class="material-symbols-outlined text-2xl text-secondary transition-transform group-hover:scale-110">local_cafe</span>
+                        <span class="text-[10px] font-label-caps uppercase tracking-tighter text-center">Cafe</span>
+                    </button>
+                    <button
+                        class="icon-btn glass-card p-4 flex flex-col items-center justify-center gap-2 rounded-2xl group interactive"
+                        data-category="gym">
+                        <span
+                            class="material-symbols-outlined text-2xl text-primary-fixed-dim transition-transform group-hover:scale-110">fitness_center</span>
+                        <span class="text-[10px] font-label-caps uppercase tracking-tighter text-center">Gym</span>
+                    </button>
+                    <button
+                        class="icon-btn glass-card p-4 flex flex-col items-center justify-center gap-2 rounded-2xl group interactive"
+                        data-category="dentist">
+                        <span
+                            class="material-symbols-outlined text-2xl text-secondary-fixed-dim transition-transform group-hover:scale-110">dentistry</span>
+                        <span class="text-[10px] font-label-caps uppercase tracking-tighter text-center">Dentist</span>
+                    </button>
+                    <button
+                        class="icon-btn glass-card p-4 flex flex-col items-center justify-center gap-2 rounded-2xl group interactive"
+                        data-category="furniture">
+                        <span
+                            class="material-symbols-outlined text-2xl text-tertiary transition-transform group-hover:scale-110">chair</span>
+                        <span
+                            class="text-[10px] font-label-caps uppercase tracking-tighter text-center">Furniture</span>
+                    </button>
+                    <button
+                        class="icon-btn glass-card p-4 flex flex-col items-center justify-center gap-2 rounded-2xl group interactive"
+                        data-category="salon">
+                        <span
+                            class="material-symbols-outlined text-2xl text-primary transition-transform group-hover:scale-110">spa</span>
+                        <span class="text-[10px] font-label-caps uppercase tracking-tighter text-center">Salon</span>
+                    </button>
+                    <!-- <button
+                        class="icon-btn glass-card p-4 flex flex-col items-center justify-center gap-2 rounded-2xl group interactive"
+                        data-category="electronics">
+                        <span
+                            class="material-symbols-outlined text-2xl text-secondary transition-transform group-hover:scale-110">devices</span>
+                        <span class="text-[10px] font-label-caps uppercase tracking-tighter text-center">Tech</span>
+                    </button> -->
+                    <button
+                        class="icon-btn glass-card p-4 flex flex-col items-center justify-center gap-2 rounded-2xl group interactive"
+                        data-category="fashion">
+                        <span
+                            class="material-symbols-outlined text-2xl text-primary-fixed-dim transition-transform group-hover:scale-110">checkroom</span>
+                        <span class="text-[10px] font-label-caps uppercase tracking-tighter text-center">Fashion</span>
+                    </button>
+                    <!-- <button
+                        class="icon-btn glass-card p-4 flex flex-col items-center justify-center gap-2 rounded-2xl group interactive"
+                        data-category="realestate">
+                        <span
+                            class="material-symbols-outlined text-2xl text-secondary-fixed-dim transition-transform group-hover:scale-110">domain</span>
+                        <span class="text-[10px] font-label-caps uppercase tracking-tighter text-center">Property</span>
+                    </button> -->
+                    <button
+                        class="icon-btn glass-card p-4 flex flex-col items-center justify-center gap-2 rounded-2xl group interactive"
+                        data-category="photography">
+                        <span
+                            class="material-symbols-outlined text-2xl text-tertiary transition-transform group-hover:scale-110">photo_camera</span>
+                        <span class="text-[10px] font-label-caps uppercase tracking-tighter text-center">Photo</span>
+                    </button>
+                    <button
+                        class="icon-btn glass-card p-4 flex flex-col items-center justify-center gap-2 rounded-2xl group interactive"
+                        data-category="event">
+                        <span
+                            class="material-symbols-outlined text-2xl text-primary transition-transform group-hover:scale-110">celebration</span>
+                        <span class="text-[10px] font-label-caps uppercase tracking-tighter text-center">Events</span>
+                    </button>
+                    <!-- <button
+                        class="icon-btn glass-card p-4 flex flex-col items-center justify-center gap-2 rounded-2xl group interactive"
+                        data-category="construction">
+                        <span
+                            class="material-symbols-outlined text-2xl text-secondary transition-transform group-hover:scale-110">architecture</span>
+                        <span class="text-[10px] font-label-caps uppercase tracking-tighter text-center">Build</span>
+                    </button> -->
+                    <!-- <button
+                        class="icon-btn glass-card p-4 flex flex-col items-center justify-center gap-2 rounded-2xl group interactive"
+                        data-category="hotel">
+                        <span
+                            class="material-symbols-outlined text-2xl text-primary-fixed-dim transition-transform group-hover:scale-110">hotel</span>
+                        <span class="text-[10px] font-label-caps uppercase tracking-tighter text-center">Hotel</span>
+                    </button> -->
+                    <button
+                        class="icon-btn glass-card p-4 flex flex-col items-center justify-center gap-2 rounded-2xl group interactive"
+                        data-category="bakery">
+                        <span
+                            class="material-symbols-outlined text-2xl text-tertiary transition-transform group-hover:scale-110">bakery_dining</span>
+                        <span class="text-[10px] font-label-caps uppercase tracking-tighter text-center">Bakery</span>
+                    </button>
+                    <button
+                        class="icon-btn glass-card p-4 flex flex-col items-center justify-center gap-2 rounded-2xl group interactive"
+                        data-category="interior">
+                        <span
+                            class="material-symbols-outlined text-2xl text-primary-fixed-dim transition-transform group-hover:scale-110">format_paint</span>
+                        <span class="text-[10px] font-label-caps uppercase tracking-tighter text-center">Interior</span>
+                    </button>
+                    <button
+                        class="icon-btn glass-card p-4 flex flex-col items-center justify-center gap-2 rounded-2xl group interactive"
+                        data-category="medical">
+                        <span
+                            class="material-symbols-outlined text-2xl text-secondary-fixed-dim transition-transform group-hover:scale-110">medical_services</span>
+                        <span class="text-[10px] font-label-caps uppercase tracking-tighter text-center">Medical</span>
+                    </button>
+                    <!-- <button
+                            class="icon-btn glass-card p-4 flex flex-col items-center justify-center gap-2 rounded-2xl group interactive"
+                            data-category="cars">
+                            <span
+                                class="material-symbols-outlined text-2xl text-secondary-fixed-dim transition-transform group-hover:scale-110">directions_car</span>
+                            <span class="text-[10px] font-label-caps uppercase tracking-tighter text-center">Auto</span>
+                        </button> -->
+                    <!-- <button
+                        class="icon-btn glass-card p-4 flex flex-col items-center justify-center gap-2 rounded-2xl group interactive"
+                        data-category="jewelry">
+                        <span
+                        class="material-symbols-outlined text-2xl text-primary transition-transform group-hover:scale-110">diamond</span>
+                        <span class="text-[10px] font-label-caps uppercase tracking-tighter text-center">Jewelry</span>
+                        </button> -->
+                    <!-- <button
+                            class="icon-btn glass-card p-4 flex flex-col items-center justify-center gap-2 rounded-2xl group interactive"
+                            data-category="marketing">
+                            <span
+                                class="material-symbols-outlined text-2xl text-secondary transition-transform group-hover:scale-110">campaign</span>
+                            <span
+                                class="text-[10px] font-label-caps uppercase tracking-tighter text-center">Marketing</span>
+                        </button> -->
+                    <!-- <button
+                        class="icon-btn glass-card p-4 flex flex-col items-center justify-center gap-2 rounded-2xl group interactive"
+                        data-category="travel">
+                        <span
+                            class="material-symbols-outlined text-2xl text-tertiary transition-transform group-hover:scale-110">explore</span>
+                        <span class="text-[10px] font-label-caps uppercase tracking-tighter text-center">Travel</span>
+                    </button>
+                    <button
+                        class="icon-btn glass-card p-4 flex flex-col items-center justify-center gap-2 rounded-2xl group interactive"
+                        data-category="coaching">
+                        <span
+                            class="material-symbols-outlined text-2xl text-primary transition-transform group-hover:scale-110">school</span>
+                        <span class="text-[10px] font-label-caps uppercase tracking-tighter text-center">Coaching</span>
+                    </button> -->
+                </div>
+                <!-- Preview Area -->
+                <div class="relative min-h-[500px] flex items-center justify-center" id="demo-preview-container">
+                    <!-- Initial State -->
+                    <div class="text-center opacity-40 max-w-md" id="preview-placeholder">
+                        <span class="material-symbols-outlined text-8xl mb-6">touch_app</span>
+                        <p class="font-headline-sm">Select a category above to witness the digital couture.</p>
+                    </div>
+                    <!-- Dynamic Content Hook -->
+                    <div class="hidden w-full" id="preview-content">
+                        <div
+                            class="glass-card rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 items-center">
+                            <div class="p-8 md:p-16 order-2 lg:order-1">
+                                <span
+                                    class="category-tag font-label-caps text-primary mb-4 block uppercase tracking-widest">Category</span>
+                                <h3 class="category-title font-display-lg text-4xl md:text-5xl mb-6">Demo Title</h3>
+                                <p
+                                    class="category-desc text-on-surface-variant text-lg mb-10 opacity-80 leading-relaxed">
+                                    Description goes here.</p>
+                                <button onclick="window.open(demoData[cat]?.link || '#', '_blank')"
+                                    class="group flex items-center gap-4 bg-primary text-on-primary px-8 py-4 rounded-xl font-label-caps uppercase tracking-widest transition-all hover:gap-6 interactive magnetic">
+                                    <span>View Live Demo</span>
+                                    <span
+                                        class="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward</span>
+                                </button>
+                            </div>
+                            <div class="relative order-1 lg:order-2 h-full min-h-[300px]">
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-r from-background lg:from-transparent via-transparent to-transparent z-10 pointer-events-none">
+                                </div>
+                                <img alt="Demo Preview"
+                                    class="category-img w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-700"
+                                    src="" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Services Section -->
+        <section class="py-32" id="services">
+            <div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+                <div class="mb-20 reveal-up">
+                    <h2 class="font-headline-md text-headline-md mb-4 text-center">Bespoke Solutions</h2>
+                    <div class="w-24 h-1 bg-primary mx-auto"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+                    <div class="glass-card p-10 flex flex-col h-full group reveal-up magnetic interactive">
+                        <span
+                            class="material-symbols-outlined text-4xl text-primary mb-6 transition-transform duration-500 group-hover:scale-110">web</span>
+                        <h3 class="font-headline-sm text-headline-sm mb-4">Website Design</h3>
+                        <p class="text-on-surface-variant flex-grow opacity-70">High-performance digital flagship stores
+                            that convert viewers into loyal advocates.</p>
+                    </div>
+                    <div class="glass-card p-10 flex flex-col h-full group reveal-up magnetic interactive"
+                        style="transition-delay: 0.1s">
+                        <span
+                            class="material-symbols-outlined text-4xl text-secondary mb-6 transition-transform duration-500 group-hover:scale-110">campaign</span>
+                        <h3 class="font-headline-sm text-headline-sm mb-4">Influencer Marketing</h3>
+                        <p class="text-on-surface-variant flex-grow opacity-70">Strategic alignments with elite creators
+                            to amplify your brand voice globally.</p>
+                    </div>
+                    <div class="glass-card p-10 flex flex-col h-full group reveal-up magnetic interactive"
+                        style="transition-delay: 0.2s">
+                        <span
+                            class="material-symbols-outlined text-4xl text-primary-fixed-dim mb-6 transition-transform duration-500 group-hover:scale-110">movie_edit</span>
+                        <h3 class="font-headline-sm text-headline-sm mb-4">Reel Editing</h3>
+                        <p class="text-on-surface-variant flex-grow opacity-70">Cinematic vertical content designed to
+                            capture attention in the first 0.5 seconds.</p>
+                    </div>
+                    <div class="glass-card p-10 flex flex-col h-full group reveal-up magnetic interactive"
+                        style="transition-delay: 0.3s">
+                        <span
+                            class="material-symbols-outlined text-4xl text-secondary-fixed-dim mb-6 transition-transform duration-500 group-hover:scale-110">share</span>
+                        <h3 class="font-headline-sm text-headline-sm mb-4">Social Media</h3>
+                        <p class="text-on-surface-variant flex-grow opacity-70">Consistent, high-fidelity brand presence
+                            across all major digital frontiers.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Process Section -->
+        <section class="py-32 bg-surface-container-low" id="process">
+            <div class="max-w-4xl mx-auto px-margin-mobile">
+                <h2 class="font-headline-md text-headline-md mb-24 text-center reveal-up">Our Methodology</h2>
+                <div class="relative ml-10 border-l border-white/10 space-y-24">
+                    <div class="relative pl-12 timeline-node reveal-up">
+                        <h3 class="font-headline-sm text-headline-sm mb-4">01. Research</h3>
+                        <p class="text-on-surface-variant max-w-lg">Deep immersion into your brand's DNA, market
+                            position, and untapped digital potential.</p>
+                    </div>
+                    <div class="relative pl-12 timeline-node reveal-up">
+                        <h3 class="font-headline-sm text-headline-sm mb-4">02. Strategy</h3>
+                        <p class="text-on-surface-variant max-w-lg">Architecting a bespoke blueprint that marries
+                            artistic vision with commercial objective.</p>
+                    </div>
+                    <div class="relative pl-12 timeline-node reveal-up">
+                        <h3 class="font-headline-sm text-headline-sm mb-4">03. Design</h3>
+                        <p class="text-on-surface-variant max-w-lg">Executing the "Digital Couture"—creating
+                            pixel-perfect visuals that evoke emotion.</p>
+                    </div>
+                    <div class="relative pl-12 timeline-node reveal-up">
+                        <h3 class="font-headline-sm text-headline-sm mb-4">04. Marketing</h3>
+                        <p class="text-on-surface-variant max-w-lg">Precision targeting and high-impact launches that
+                            disrupt the status quo.</p>
+                    </div>
+                    <div class="relative pl-12 timeline-node reveal-up">
+                        <h3 class="font-headline-sm text-headline-sm mb-4">05. Growth</h3>
+                        <p class="text-on-surface-variant max-w-lg">Continuous optimization and scaling to ensure your
+                            brand's lasting digital legacy.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Contact Section -->
+        <section class="relative py-32 overflow-hidden" id="contact">
+            <div class="absolute inset-0 grid-bg opacity-20 pointer-events-none">
+                <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background"></div>
+            </div>
+            <div class="relative z-10 max-w-5xl mx-auto px-margin-mobile">
+                <div class="glass-card p-12 md:p-20 rounded-3xl reveal-up">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-20">
+                        <div>
+                            <h2 class="font-display-lg text-headline-md md:text-display-lg mb-8">Ready to Elevate?</h2>
+                            <p class="text-on-surface-variant mb-12">Let's discuss how we can bring your brand's digital
+                                couture to life. We specialize in projects starting from ₹50k+.</p>
+                            <div class="space-y-6">
+                                <div class="flex items-center gap-4 interactive">
+                                    <span class="material-symbols-outlined text-primary">mail</span>
+                                    <span>hello@velorastudio.com</span>
+                                </div>
+                                <div class="flex items-center gap-4 interactive">
+                                    <span class="material-symbols-outlined text-secondary">location_on</span>
+                                    <span>Mumbai • Dubai • Remote</span>
+                                </div>
+                            </div>
+                        </div>
+                        <form class="space-y-8">
+                            <div class="group">
+                                <label class="font-label-caps block mb-2 opacity-60">Full Name</label>
+                                <input
+                                    class="w-full bg-transparent border-0 border-b border-white/20 py-3 focus:ring-0 focus:border-primary transition-all duration-300"
+                                    type="text" />
+                            </div>
+                            <div class="group">
+                                <label class="font-label-caps block mb-2 opacity-60">Company Email</label>
+                                <input
+                                    class="w-full bg-transparent border-0 border-b border-white/20 py-3 focus:ring-0 focus:border-primary transition-all duration-300"
+                                    type="email" />
+                            </div>
+                            <div class="group">
+                                <label class="font-label-caps block mb-2 opacity-60">Project Details</label>
+                                <textarea
+                                    class="w-full bg-transparent border-0 border-b border-white/20 py-3 focus:ring-0 focus:border-primary transition-all duration-300 resize-none"
+                                    rows="3"></textarea>
+                            </div>
+                            <button
+                                class="w-full bg-primary text-on-primary py-5 rounded-xl font-label-caps uppercase tracking-widest hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 interactive magnetic"
+                                type="submit">
+                                Send Inquiry
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer
+        class="bg-surface-container-lowest w-full py-16 px-margin-mobile md:px-margin-desktop border-t border-white/5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter items-end max-w-container-max mx-auto">
+            <div>
+                <div class="font-headline-sm text-headline-sm text-on-surface mb-8">Velora Studio</div>
+                <p class="font-body-md text-body-md text-secondary max-w-md">
+                    © 2024 Velora Studio. Elevating digital couture through cinematic innovation.
+                </p>
+            </div>
+            <div class="flex flex-wrap gap-x-12 gap-y-4 md:justify-end">
+                <a class="text-on-surface-variant hover:text-primary transition-colors duration-300 interactive"
+                    href="#">Instagram</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors duration-300 interactive"
+                    href="#">LinkedIn</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors duration-300 interactive"
+                    href="#">Behance</a>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // --- Data Store References ---
+        const demoData = {
+            restaurant: {
+                title: "The Black Orchid",
+                desc: "Culinary excellence refined through immersive digital storytelling and elegant UI.",
+                tag: "Restaurant",
+                img: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=2070&auto=format&fit=crop",
+                link: "https://example.com/demo/restaurant"
+            },
+            cafe: {
+                title: "Aurora Brew",
+                desc: "Crafted comfort meets minimalist design for high-end boutique coffee experiences.",
+                tag: "Cafe",
+                img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=2070&auto=format&fit=crop",
+                link: "https://krish-coder-era.github.io/cafe./"
+            },
+            gym: {
+                title: "Ascend Club",
+                desc: "A powerful dark aesthetic with neon accents for high-performance athletic brands.",
+                tag: "Fitness",
+                img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop",
+                link: "https://example.com/demo/gym"
+            },
+            dentist: {
+                title: "Aurora Dental",
+                desc: "Clean, professional, and futuristic medical UI that builds trust through design.",
+                tag: "Medical",
+                img: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=2068&auto=format&fit=crop",
+                link: "https://example.com/demo/dentist"
+            },
+            furniture: {
+                title: "Lumina Living",
+                desc: "Minimalist luxury furniture showcases designed for high-conversion e-commerce.",
+                tag: "Interior",
+                img: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=2070&auto=format&fit=crop",
+                link: "https://krish-coder-era.github.io/furniture-/"
+            },
+            salon: {
+                title: "Atelier Beauty",
+                desc: "Soft, cinematic aesthetic for luxury salons and boutique spa experiences.",
+                tag: "Beauty",
+                img: "https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=2074&auto=format&fit=crop",
+                link: "https://example.com/demo/salon"
+            },
+            electronics: {
+                title: "Neo Circuit",
+                desc: "Cutting-edge digital storefront for premium gadgets and high-tech electronics.",
+                tag: "Tech",
+                img: "https://images.unsplash.com/photo-1498049794561-7780e7231661?q=80&w=2070&auto=format&fit=crop",
+                link: "https://example.com/demo/electronics"
+            },
+            fashion: {
+                title: "Nocturne Couture",
+                desc: "Editorial-grade digital flagship for elite luxury fashion labels.",
+                tag: "Fashion",
+                img: "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=80&w=2070&auto=format&fit=crop",
+                link: "https://example.com/demo/fashion"
+            },
+            realestate: {
+                title: "Velvet Estates",
+                desc: "Immersive architectural showcases for ultra-luxury real estate developments.",
+                tag: "Property",
+                img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2070&auto=format&fit=crop",
+                link: "https://example.com/demo/realestate"
+            },
+            photography: {
+                title: "Alistair Gray",
+                desc: "Minimalist cinematic galleries for world-class visual storytellers.",
+                tag: "Creative",
+                img: "https://images.unsplash.com/photo-1452587925148-ce544e77e70d?q=80&w=1974&auto=format&fit=crop",
+                link: "https://example.com/demo/photography"
+            },
+            event: {
+                title: "Lumière Events",
+                desc: "Atmospheric event planning UI that exudes elegance and exclusivity.",
+                tag: "Events",
+                img: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069&auto=format&fit=crop",
+                link: "https://example.com/demo/event"
+            },
+            construction: {
+                title: "Ascend Builders",
+                desc: "Bold, high-tech architectural blueprints for visionary construction firms.",
+                tag: "Industrial",
+                img: "https://images.unsplash.com/photo-1503387762-592dea58ef23?q=80&w=2232&auto=format&fit=crop",
+                link: "https://example.com/demo/construction"
+            },
+            hotel: {
+                title: "Eden Resorts",
+                desc: "Dreamlike travel experiences brought to life through cinematic web design.",
+                tag: "Hospitality",
+                img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=2070&auto=format&fit=crop",
+                link: "https://example.com/demo/hotel"
+            },
+            cars: {
+                title: "Aurora Motors",
+                desc: "High-speed, futuristic automotive UI for premium vehicle retailers.",
+                tag: "Automotive",
+                img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=2070&auto=format&fit=crop",
+                link: "https://example.com/demo/cars"
+            },
+            bakery: {
+                title: "Maison du Sucré",
+                desc: "Warm, artisanal aesthetic for high-end bakeries and luxury dessert brands.",
+                tag: "Patisserie",
+                img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=2072&auto=format&fit=crop",
+                link: "https://example.com/demo/bakery"
+            },
+            jewelry: {
+                title: "Lumière Or",
+                desc: "Exquisite diamond showcases with macro photography and elegant dark themes.",
+                tag: "Jewelry",
+                img: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=2070&auto=format&fit=crop",
+                link: "https://example.com/demo/jewelry"
+            },
+            marketing: {
+                title: "Frontier Digital",
+                desc: "Data-driven futuristic UI for agencies leading the digital revolution.",
+                tag: "Marketing",
+                img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop",
+                link: "https://example.com/demo/marketing"
+            },
+            interior: {
+                title: "Atelier Lumina",
+                desc: "Soft, cinematic home decor showcases for premium interior designers.",
+                tag: "Interior",
+                img: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000&auto=format&fit=crop",
+                link: "https://example.com/demo/interior"
+            },
+            medical: {
+                title: "Global Health Elite",
+                desc: "Professional and futuristic medical UI that prioritizes patient trust.",
+                tag: "Medical",
+                img: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2053&auto=format&fit=crop",
+                link: "https://example.com/demo/medical"
+            },
+            travel: {
+                title: "Uncharted Luxury",
+                desc: "Adventure-focused luxury UI for modern high-end travel agencies.",
+                tag: "Travel",
+                img: "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=2070&auto=format&fit=crop",
+                link: "https://example.com/demo/travel"
+            },
+            coaching: {
+                title: "Academy Plus",
+                desc: "Professional and trustworthy UI for premium educational institutions.",
+                tag: "Education",
+                img: "https://images.unsplash.com/photo-1524178232363-1fb28f74b0cd?q=80&w=2070&auto=format&fit=crop",
+                link: "https://example.com/demo/coaching"
+            }
+        };
+
+        // --- Cursor & Interactivity ---
+        const mouse = { x: 0, y: 0 };
+        window.addEventListener('mousemove', e => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+
+        const cursor = document.getElementById('custom-cursor');
+        const updateCursor = () => {
+            cursor.style.left = `${mouse.x}px`;
+            cursor.style.top = `${mouse.y}px`;
+            requestAnimationFrame(updateCursor);
+        };
+        updateCursor();
+
+        document.querySelectorAll('.interactive, button, a').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('expanded'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('expanded'));
+        });
+
+        // --- Header Scroll ---
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.remove('bg-transparent', 'border-white/0');
+                header.classList.add('bg-background/80', 'backdrop-blur-xl', 'border-white/10');
+            } else {
+                header.classList.add('bg-transparent', 'border-white/0');
+                header.classList.remove('bg-background/80', 'backdrop-blur-xl', 'border-white/10');
+            }
+        });
+
+        // --- Interactive Showcase Logic ---
+        const iconBtns = document.querySelectorAll('.icon-btn');
+        const previewContainer = document.getElementById('demo-preview-container');
+        const placeholder = document.getElementById('preview-placeholder');
+        const content = document.getElementById('preview-content');
+
+        iconBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const cat = btn.dataset.category;
+                const data = demoData[cat];
+
+                // Update active state
+                iconBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                // Transition
+                previewContainer.style.opacity = '0';
+                previewContainer.style.transform = 'translateY(20px)';
+
+                setTimeout(() => {
+                    placeholder.classList.add('hidden');
+                    content.classList.remove('hidden');
+
+                    content.querySelector('.category-tag').innerText = data.tag;
+                    content.querySelector('.category-title').innerText = data.title;
+                    content.querySelector('.category-desc').innerText = data.desc;
+                    content.querySelector('.category-img').src = data.img;
+
+                    // Make View Demo button clickable
+                    const viewBtn = content.querySelector('button');
+                    viewBtn.onclick = () => {
+                        window.open(data.link, '_blank');
+                    };
+
+                    previewContainer.style.opacity = '1';
+                    previewContainer.style.transform = 'translateY(0)';
+                }, 500);
+            });
+        });
+
+        // --- Hero Cinematic Canvas Background ---
+        const canvas = document.getElementById('hero-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        const resize = () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        };
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = (Math.random() - 0.5) * 0.4;
+                this.speedY = (Math.random() - 0.5) * 0.4;
+                this.alpha = Math.random() * 0.5 + 0.1;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+            }
+            draw() {
+                ctx.fillStyle = `rgba(222, 183, 255, ${this.alpha})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        const initParticles = () => {
+            for (let i = 0; i < 150; i++) particles.push(new Particle());
+        };
+        initParticles();
+
+        const animate = () => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw abstract blobs
+            const time = Date.now() * 0.0005;
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+
+            const grd = ctx.createRadialGradient(
+                centerX + Math.sin(time) * 100, centerY + Math.cos(time) * 100, 50,
+                centerX, centerY, 600
+            );
+            grd.addColorStop(0, 'rgba(123, 44, 191, 0.08)');
+            grd.addColorStop(1, 'rgba(18, 20, 20, 0)');
+            ctx.fillStyle = grd;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            requestAnimationFrame(animate);
+        };
+        animate();
+
+        // Reveal on Scroll
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>
